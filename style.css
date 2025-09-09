@@ -1,0 +1,406 @@
+/*
+====================================
+General Styles
+====================================
+*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(to right, #f5f7fa, #c3cfe2);
+    color: #333;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    transition: background 0.3s, color 0.3s;
+}
+
+/*
+====================================
+Dark Mode
+====================================
+*/
+.dark-mode {
+    background: #1e1e1e;
+    color: #f5f5f5;
+}
+.dark-mode header {
+    background: #0d47a1;
+}
+.dark-mode .contact-form,
+.dark-mode .contact-info,
+.dark-mode .card,
+.dark-mode .offer,
+.dark-mode .product {
+    background: #2c2c2c;
+    color: #f5f5f5;
+}
+.dark-mode .contact-form input,
+.dark-mode .contact-form textarea {
+    background: #3a3a3a;
+    color: #f5f5f5;
+    border-color: #555;
+}
+.dark-mode .contact-form button {
+    background: #1976d2;
+}
+.dark-mode .cards-products {
+    background: #2c2c2c;
+}
+
+/*
+====================================
+Header & Navigation
+====================================
+*/
+header {
+    background: linear-gradient(90deg, #0d47a1, #1976d2);
+    color: white;
+    padding: 20px 15px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+header h1 {
+    font-size: 2.5em;
+    text-shadow: 2px 2px 2px rgba(0,0,0,0.3);
+}
+header p {
+    font-size: 1.1em;
+}
+
+.header-buttons {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+}
+.menu-btn {
+    font-size: 26px;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.main-nav {
+    margin-top: 20px;
+    width: 100%;
+}
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    background: #1565c0;
+    border-radius: 15px;
+    padding: 10px 0;
+}
+.main-nav ul li {
+    margin: 0 10px;
+}
+.main-nav ul li a {
+    display: block;
+    padding: 10px 20px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 15px;
+    transition: all 0.3s;
+}
+.main-nav ul li a:hover, .main-nav ul li a.active {
+    background: #0d47a1;
+}
+
+/*
+====================================
+Sidebar
+====================================
+*/
+.sidebar {
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 1001;
+    top: 0;
+    left: 0;
+    background-color: rgba(17, 17, 17, 0.95);
+    overflow-x: hidden;
+    transition: 0.5s;
+    padding-top: 60px;
+    text-align: right;
+    direction: rtl;
+}
+.sidebar a {
+    padding: 8px 8px 8px 32px;
+    text-decoration: none;
+    font-size: 25px;
+    color: #818181;
+    display: block;
+    transition: 0.3s;
+}
+.sidebar a:hover {
+    color: #f1f1f1;
+}
+.sidebar .closebtn {
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+}
+.sidebar.open {
+    width: 250px;
+}
+
+/*
+====================================
+Hero Section
+====================================
+*/
+.hero {
+    background: url("pic5.jpg") no-repeat center center/cover;
+    height: 400px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+}
+.hero-text {
+    position: relative;
+    z-index: 2;
+}
+.hero-text h2 {
+    font-size: 2.5em;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+}
+.hero-text p {
+    font-size: 1.2em;
+    margin: 15px 0;
+}
+.btn {
+    display: inline-block;
+    padding: 12px 25px;
+    background: #1976d2;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+.btn:hover {
+    background: #0d47a1;
+    transform: scale(1.05);
+}
+
+/*
+====================================
+Content Sections
+====================================
+*/
+.content {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 20px;
+}
+.page-header {
+    width: 100%;
+    background: #0d47a1;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 40px;
+}
+.page-header h2 {
+    color: white;
+    margin-bottom: 10px;
+}
+.features .cards,
+.cards-products,
+.cards-offers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+.card, .offer, .product {
+    background: #fff;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    transition: transform 0.4s, box-shadow 0.4s;
+    text-align: center;
+}
+.card:hover, .offer:hover, .product:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+}
+.cards-products .product img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+.product h3 {
+    color: #0d47a1;
+    margin-bottom: 10px;
+}
+.product .price {
+    display: block;
+    margin-top: 15px;
+    font-size: 1.5em;
+    color: #1976d2;
+    font-weight: bold;
+}
+.offer {
+    border-left: 5px solid #1976d2;
+    text-align: right;
+}
+
+/*
+====================================
+Services Table
+====================================
+*/
+.services-table table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+.services-table th, .services-table td {
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+.services-table thead {
+    background-color: #0d47a1;
+    color: white;
+}
+.services-table tbody tr:nth-child(even) {
+    background-color: #f5f7fa;
+}
+.services-table tbody tr:hover {
+    background-color: #c3cfe2;
+    transition: background-color 0.3s;
+}
+
+/*
+====================================
+Contact Page
+====================================
+*/
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding: 40px 0;
+}
+@media (min-width: 768px) {
+    .contact-container {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+.contact-form {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+.contact-form h2 {
+    margin-bottom: 20px;
+    color: #0d47a1;
+}
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    transition: all 0.3s;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #1976d2;
+    background: #f0f8ff;
+    outline: none;
+}
+.contact-form button {
+    background: #1976d2;
+    color: white;
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+.contact-form button:hover {
+    background: #0d47a1;
+    transform: scale(1.02);
+}
+.contact-info {
+    background: #fff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+.contact-info h2 {
+    color: #0d47a1;
+    margin-bottom: 15px;
+}
+.contact-info p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+.social-icons {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+.social-icons img {
+    width: 40px;
+    height: 40px;
+    transition: transform 0.3s;
+}
+.social-icons img:hover {
+    transform: scale(1.1);
+}
+
+/*
+====================================
+Footer
+====================================
+*/
+footer {
+    background: #0d47a1;
+    color: white;
+    margin-top: 40px;
+    text-align: center;
+    padding: 20px 10px;
+}
